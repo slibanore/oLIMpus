@@ -1,9 +1,10 @@
-
 """
 Takes inputs for LIM and stores them in useful classes
 
 Author: Sarah Libanore
 BGU - June 2026
+DAMTP - October 2026
+
 """
 
 
@@ -98,6 +99,14 @@ class Line_Parameters:
         a scalar z gives a scalar, and the (nz, 1) redshift column used by
         the luminosity-density and shot-noise integrands gives an (nz, 1)
         column.
+    sigma_LMh_dex_of_zsfr: callable or None
+        Optional callable (z, log10 SFR) -> scatter in dex, PER HALO: used INSTEAD of
+        sigma_LMh_dex and sigma_LMh_dex_of_z wherever the scatter is applied, with the
+        SFR of each halo, so a scatter that depends on the star-formation rate (e.g.
+        through a dust term that switches on above some SFR) reaches the mean, the
+        clustering and the shot noise exactly. Must broadcast over the (nz, 1) redshift
+        column and the (nz, nMh) SFR table. Requires LINE_MODEL='JWST_calibrated', the
+        model whose luminosity is a function of the SFR.
     line_dict: dict
         Dictionary containing all the quantities required to estimate the line luminosity (see at the bottom of this file)
 
@@ -124,6 +133,7 @@ class Line_Parameters:
     stoch_type: str = "mean"
     sigma_LMh_dex: float = 0.
     sigma_LMh_dex_of_z: object = None
+    sigma_LMh_dex_of_zsfr: object = None
     sigma_extra_dex: float = 0.
 
     # --- burstiness, arXiv:2605.13967 with the M26 (arXiv:2601.07912) amplitudes --- #
@@ -176,14 +186,22 @@ class Line_Parameters:
 
         self.sigma_LMh = self.sigma_LMh_dex * np.log(10.0)
 
-    def sigma_LMh_at(self, z):
-        """Scatter of ln L at fixed halo mass, evaluated AT z.
+    def sigma_LMh_at(self, z, dotM=None):
+        """Scatter of ln L at fixed halo mass, evaluated AT z (and at the SFR dotM
+        of each halo when the scatter depends on it).
 
-        Returns the constant sigma_LMh when sigma_LMh_dex_of_z is None, so every
+        Returns the constant sigma_LMh when neither callable is set, so every
         call site behaves exactly as before. Otherwise the callable is evaluated
-        at z and converted from dex to natural log. The conversion lives here,
-        once, so a caller cannot forget the ln(10).
+        and converted from dex to natural log. The conversion lives here, once,
+        so a caller cannot forget the ln(10).
         """
+        if self.sigma_LMh_dex_of_zsfr is not None:
+            assert self.sigma_LMh_dex_of_z is None and self.sigma_LMh_dex == 0., (
+                'set ONE scatter: sigma_LMh_dex_of_zsfr replaces the other two')
+            assert dotM is not None and dotM is not False, (
+                'sigma_LMh_dex_of_zsfr needs the SFR of each halo')
+            log10_sfr = np.log10(np.maximum(np.asarray(dotM, dtype=float), 1e-30))
+            return np.asarray(self.sigma_LMh_dex_of_zsfr(z, log10_sfr), dtype=float) * np.log(10.0)
         if self.sigma_LMh_dex_of_z is None:
             return self.sigma_LMh
         return np.asarray(self.sigma_LMh_dex_of_z(z), dtype=float) * np.log(10.0)
@@ -362,4 +380,3 @@ COMAP_optimistic_params = {
     'Ms': 12.21,
     'sigma': 0.36
 }
-

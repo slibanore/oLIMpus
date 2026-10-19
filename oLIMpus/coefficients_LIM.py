@@ -1,9 +1,9 @@
 """
-
 Model luminosity density and observed intensity for star forming lines.
 
 Author: Sarah Libanore
 BGU - June 2026
+DAMTP - October 2026
 
 """
 
@@ -188,7 +188,8 @@ class get_LIM_coefficients:
             # arXiv:2605.13967. Stacking the phenomenological sigma_LMh on top of it, or
             # using stoch_type='median', would double count the second moment. Extra
             # NON-burstiness scatter goes through sigma_extra_dex instead.
-            if LineParams.stoch_type != 'mean' or LineParams.sigma_LMh_dex != 0.:
+            if (LineParams.stoch_type != 'mean' or LineParams.sigma_LMh_dex != 0.
+                    or LineParams.sigma_LMh_dex_of_zsfr is not None):
                 raise ValueError("BURSTY_FLAG=True requires stoch_type='mean' and "
                                  "sigma_LMh_dex=0: the OU burstiness already supplies "
                                  "the luminosity scatter (arXiv:2605.13967, Eq. 6). "
@@ -318,6 +319,13 @@ class get_LIM_coefficients:
         dMdlogM = Mh
         dndlogM = HMF_curr * dMdlogM
 
+        # An SFR-dependent scatter needs the SFR of each halo HERE as well, for the
+        # second-moment factor below; computed once and handed to LineLuminosity,
+        # which would otherwise compute the same table again.
+        if dotM is False and LineParams.sigma_LMh_dex_of_zsfr is not None:
+            assert LineParams.LINE_MODEL == 'JWST_calibrated', LineParams.LINE_MODEL
+            dotM = self.SFRD_Init.SFR(CosmoParams, AstroParams, HMFinterp, Mh, z, 2, False, False)
+
         Ltab_curr = self.LineLuminosity(dotM, CosmoParams, AstroParams, LineParams, HMFinterp, Mh, z)
 
         integrand_P_shot_noise = dndlogM * Ltab_curr**2  # units Lsun2 Mpc-3 because of the delta Dirac ?
@@ -333,7 +341,7 @@ class get_LIM_coefficients:
         else:
 
             # sigma AT z: the scatter is not necessarily constant in redshift.
-            integrand_P_shot_noise = integrand_P_shot_noise * np.exp(LineParams.sigma_LMh_at(z)**2)
+            integrand_P_shot_noise = integrand_P_shot_noise * np.exp(LineParams.sigma_LMh_at(z, dotM)**2)
 
             if LineParams.LINE_MODEL == 'Li16':
                 line_dict = _resolve_Li16_dict(LineParams)
@@ -374,6 +382,9 @@ class get_LIM_coefficients:
         else:
 
             if cov_ln is None:
+                assert (LineParams.sigma_LMh_dex_of_zsfr is None
+                        and LineParams_cross.sigma_LMh_dex_of_zsfr is None), (
+                    'cross shot noise with an SFR-dependent scatter: pass cov_ln explicitly')
                 cov_ln = (LineParams.sigma_LMh_at(z)
                           * LineParams_cross.sigma_LMh_at(z))  # rho = 1
             elif callable(cov_ln):
@@ -464,7 +475,7 @@ class get_LIM_coefficients:
             sigma_L = (LineParams.sigma_LMh**2 + (np.log(10) * line_dict['sigma_SFR'].value/line_dict['alpha'])**2)**0.5
 
         else:
-            sigma_L = LineParams.sigma_LMh_at(z)
+            sigma_L = LineParams.sigma_LMh_at(z, dotM)
 
         # `sigma_L == 0.` was a scalar-only test and raised once sigma_L
         # became an array. Dropping it changes nothing: exp(0) = 1, so the
