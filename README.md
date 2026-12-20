@@ -100,11 +100,11 @@ which creates the `oLIMpus` environment, installs the code and its dependencies,
 
 In `Tutorials/`, in order:
 
-- **`#1: oLIMpus.ipynb`** — the LIM and 21-cm auto- and cross-power spectra, and how the pieces fit together
-- **`#2: boxes_and_lightcones.ipynb`** — coeval boxes, the cell-by-cell benchmark, lightcones
-- **`#3: explore_parameters.ipynb`** — how the power spectrum responds to the astrophysical and line parameters
-- **`#4: EoR_correlation.ipynb`** — the line × 21-cm correlation through cosmic dawn and reionization
-- **`#5: burstiness.ipynb`** — the burstiness model and the shot-noise boost
+- **`01_oLIMpus.ipynb`** — the LIM and 21-cm auto- and cross-power spectra, and how the pieces fit together
+- **`02_boxes_and_lightcones.ipynb`** — coeval boxes, the cell-by-cell benchmark, lightcones
+- **`03_explore_parameters.ipynb`** — how the power spectrum responds to the astrophysical and line parameters
+- **`04_EoR_correlation.ipynb`** — the line × 21-cm correlation through cosmic dawn and reionization
+- **`05_burstiness.ipynb`** — the burstiness model and the shot-noise boost
 
 ---
 

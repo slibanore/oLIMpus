@@ -26,7 +26,7 @@ setup(
                 'cross-power spectra in cosmic dawn and reionization.',
     url='https://github.com/slibanore/oLIMpus',
     author='Sarah Libanore',
-    author_email='libanore@bgu.ac.il',
+    author_email='sl2412@cam.ac.uk',
     license='MIT',
     packages=find_packages(include=['oLIMpus', 'oLIMpus.*']),
     package_data={'oLIMpus': ['*.jpeg', '*.png', '_static_version.txt']},
