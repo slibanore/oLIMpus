@@ -114,7 +114,9 @@ In `Tutorials/`, in order:
 
 - Kovetz, Lazare, Libanore, Mu&ntilde;oz, Vanzan, *When galaxies burst: enhanced shot-noise for line-intensity mapping in the JWST era*, [arXiv:2605.13967](https://arxiv.org/abs/2605.13967)
 
-- Libanore, Kovetz, Mu&ntilde;oz, Sklansky, Th&eacute;lie, *A New Boundary Condition on Reionization*, [arXiv:2509.08886](https://arxiv.org/abs/2509.08886)
+- Libanore, Kovetz, Mu&ntilde;oz, Sklansky, Th&eacute;lie, *A New Boundary Condition on Reionization*, [arXiv:2509.08886](https://arxiv.org/abs/2509.08886). Scripts: [`EoR_anticorrorelation/`](https://github.com/slibanore/oLIMpus/tree/v1.0/EoR_anticorrorelation) at tag `v1.0` (oLIMpus v1).
+
+- Th&eacute;lie, Libanore, Sklansky, Mu&ntilde;oz, Kovetz *Reionization Bubbles from Real-Space Cross Correlations of Line Intensity Maps*, [arXiv:2602.12277](https://arxiv.org/abs/2602.12277). Scripts: [`EoR_anticorrorelation/`](https://github.com/slibanore/oLIMpus/tree/v1.0/EoR_anticorrorelation) at tag `v1.0` (oLIMpus v1).
 
 - Sklansky et al., *In preparation*
 
@@ -127,7 +129,7 @@ In `Tutorials/`, in order:
 ## 📬 Contact
 
 **Sarah Libanore**
-📧 [libanore@bgu.ac.il](mailto:libanore@bgu.ac.il)
+📧 [sl2412@cam.ac.uk](mailto:sl2412@cam.ac.uk)
 
 ---
 
