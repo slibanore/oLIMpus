@@ -13,7 +13,7 @@ The 21-cm signal comes from [`Zeus21`](https://github.com/ZeusCosmo/Zeus21). **I
 ---
 
 <p align="center">
-  <img src="oLIMpus/flowchart.png" alt="oLIMpus Flowchart" width="100%"/>
+  <img src="oLIMpus/flowchart.jpeg" alt="oLIMpus Flowchart" width="100%"/>
 </p>
 
 ---

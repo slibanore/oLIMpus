@@ -409,7 +409,7 @@ class get_LIM_coefficients:
 
         # check that all flags are compatible
         if CosmoParams.USE_RELATIVE_VELOCITIES or CosmoParams.Flag_emulate_21cmfast:
-            print('\VCB OR EMULATE 21CMF IN COSMO PARAMS, NOT YET COMPATIBLE WITH OLIMPUS IMPLEMENTATION')
+            print('\nRELATIVE VELOCITIES OR EMULATE 21CMF IN COSMO PARAMS, NOT YET COMPATIBLE WITH OLIMPUS IMPLEMENTATION')
             return -1
 
         if AstroParams.USE_POPIII :
