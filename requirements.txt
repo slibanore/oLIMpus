@@ -9,6 +9,6 @@ classy
 numexpr
 astropy
 pyfftw
-powerbox
+powerbox<1.0
 tqdm
 matplotlib
