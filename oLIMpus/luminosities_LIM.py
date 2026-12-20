@@ -302,8 +302,7 @@ def COMAP_fiducial(line, massVector, nu_rest, line_dict):
     return np.log10(L_Lsun)
 
 
-# JWST-calibrated observed-luminosity model (Ha/Hb/OIII/OII); the physics lives in the
-# calibration pipeline's modeling_tools and is passed in as a callable via line_dict.
+# JWST-calibrated observed-luminosity model (Ha/Hb/OIII/OII), check Libanore, Lidz, Kovetz 2026
 def JWST_calibrated(line, dotM, z, line_dict):
 
     return line_dict['logL_of'](line, np.log10(dotM), z)
