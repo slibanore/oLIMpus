@@ -45,7 +45,8 @@ setup(
         "numexpr",
         "astropy",
         "pyfftw",
-        "powerbox<1.0",  # 1.0 breaks tutorials #2 and #4 and the zeus21 maps        "tqdm",
+        "powerbox<1.0",  # 1.0 breaks tutorials #2 and #4 and the zeus21 maps       
+        "tqdm",
         "matplotlib",
     ],
     extras_require={

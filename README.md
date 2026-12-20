@@ -105,12 +105,15 @@ In `Tutorials/`, in order:
 - **`03_explore_parameters.ipynb`** — how the power spectrum responds to the astrophysical and line parameters
 - **`04_EoR_correlation.ipynb`** — the line × 21-cm correlation through cosmic dawn and reionization
 - **`05_burstiness.ipynb`** — the burstiness model and the shot-noise boost
+- **`06_JWST_calibrated_SPHEREx.ipynb`** — the JWST-calibrated Hα model of Libanore, Lidz & Kovetz (2026) and its SPHEREx power spectrum (needs a clone of [JWST-anchor](https://github.com/slibanore/JWST-anchor))
 
 ---
 
 ## 📄 Relevant Publications
 
 - Libanore, Mu&ntilde;oz and Kovetz, *oLIMpus: An Effective Model for Line Intensity Mapping Auto- and Cross-Power Spectra in Cosmic Dawn and Reionization*, [arXiv:2507.15922](https://arxiv.org/abs/2507.15922)
+
+- Libanore, Lidz and Kovetz, *A unified galaxy model for UV and Ha emission at z > 4 from JWST to Roman and SPHEREx*, [arXiv:2612.xxxxx](https://arxiv.org/abs/2612.xxxx)
 
 - Kovetz, Lazare, Libanore, Mu&ntilde;oz, Vanzan, *When galaxies burst: enhanced shot-noise for line-intensity mapping in the JWST era*, [arXiv:2605.13967](https://arxiv.org/abs/2605.13967)
 
