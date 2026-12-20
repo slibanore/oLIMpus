@@ -1,5 +1,0 @@
-dash
-plotly
-numpy
-pandas   # if you use it
-scipy
