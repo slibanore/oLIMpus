@@ -1,29 +1,9 @@
 
 from oLIMpus import *
-import matplotlib.pyplot as plt
-import matplotlib as mpl
 from zeus21.inputs import User_Parameters, Cosmo_Parameters, Astro_Parameters
 from zeus21 import T21coefficients, correlations, Z_init, SFRD_class
 from oLIMpus.inputs_LIM import Line_Parameters
 from copy import copy
-
-plt.rcParams.update({"text.usetex": True, "font.family": "Times new roman"}) # Use latex fonts
-colors = ['#001219', '#005f73', '#0a9396', '#94d2bd', '#e9d8a6', '#ee9b00', '#ca6702', '#bb3e03', '#ae2012', '#9b2226']
-mpl.rcParams['axes.prop_cycle'] = mpl.cycler(color=colors) # Set the color palette as default
-plt.rcParams['legend.frameon'] = False
-
-plt.rcParams["figure.figsize"] = (5.7, 4.5)
-plt.rcParams['lines.linewidth'] = 2
-fontsize = 15
-plt.rcParams.update({
-    "font.size": fontsize,              # general font size
-    "axes.titlesize": fontsize,          # title font size
-    "axes.labelsize": fontsize,          # x and y label size
-    "xtick.labelsize": fontsize-3,          # x tick label size
-    "ytick.labelsize": fontsize-3,          # y tick label size
-    "legend.fontsize": fontsize,          # legend font size
-    "figure.titlesize": fontsize         # figure title font size
-})
 
 
 CosmoParams_inputs = dict(
@@ -116,7 +96,7 @@ class run_oLIMpus:
             LINE_MODEL = LINE_MODEL, # model of the line luminosity
             OBSERVABLE_LIM = LIM_observable, # observe intensity in Jy/sr or mK
             _R = _R, # resolution for smoothing
-            sigma_LMh_dex = sigma_LMh, # FIX 10: sigma_LMh is now an init=False field
+            sigma_LMh_dex = sigma_LMh, # scatter of L(Mh) [dex]
             shot_noise = shot_noise, # add shot noise to the power spectrum
             quadratic_rhoL = quadratic_lognormal, # use 1st or 2nd order in the SFRD and line lognormal approximation MOVE TO USER PARAMS
             line_dict= line_dict # parameters that enter the L-SFR or L-Mh relation
